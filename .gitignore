@@ -1,0 +1,40 @@
+# Cấu hình bỏ qua thư mục build của Maven
+target/
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Các thư mục và file cấu hình cá nhân của NetBeans
+nbproject/private/
+build/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+nbactions.xml
+nb-configuration.xml
+
+# IntelliJ IDEA / Eclipse / VS Code (Nếu có thành viên nhóm dùng IDE khác)
+.idea/
+*.iml
+*.iws
+.project
+.classpath
+.settings/
+.vscode/
+
+# Thư mục hệ điều hành
+.DS_Store
+Thumbs.db
+
+# Log files & Temp
+*.log
+*.tmp
+*.bak
+*.swp
+
+# Bỏ qua các file PDF tài liệu nếu bạn không muốn đẩy lên Git (Xóa 2 dòng dưới nếu bạn CÓ muốn đẩy tài liệu lên)
+# *.pdf
+# *.docx

@@ -1,0 +1,78 @@
+﻿curl.exe : Note: Unnecessary use of -X or --request, 
+POST is already inferred.
+At line:1 char:1
++ curl.exe -v -X POST -H "Content-Type: 
+application/json" -d "{\""usern ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Note: Unn 
+   ecessa...ready inferred.:String) [], RemoteExcepti  
+  on
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+* Host localhost:8080 was resolved.
+* IPv6: ::1
+* IPv4: 127.0.0.1
+  % Total    % Received % Xferd  Average Speed  Time   
+ Time    Time   Current
+                                 Dload  Upload  Total  
+ Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0         
+                     0*   Trying [::1]:8080...
+* Established connection to localhost (::1 port 8080) 
+from ::1 port 57699 
+* using HTTP/1.x
+> POST /employee-management/api/auth/login HTTP/1.1
+
+> Host: localhost:8080
+
+> User-Agent: curl/8.18.0
+
+> Accept: */*
+
+> Content-Type: application/json
+
+> Content-Length: 37
+
+> 
+
+} [37 bytes data]
+* upload completely sent off: 37 bytes
+< HTTP/1.1 415 Unsupported Media Type
+
+< Server: GlassFish Server Open Source Edition  4.1 
+
+< X-Powered-By: Servlet/3.1 JSP/2.3 (GlassFish Server 
+Open Source Edition  4.1  Java/Temurin/1.8)
+
+< Access-Control-Allow-Origin: *
+
+< Access-Control-Allow-Credentials: true
+
+< Access-Control-Allow-Headers: origin, content-type, 
+accept, authorization
+
+< Access-Control-Allow-Methods: GET, POST, PUT, 
+DELETE, OPTIONS, HEAD
+
+< Content-Language: 
+
+< Content-Type: text/html
+
+< Date: Tue, 07 Apr 2026 13:35:41 GMT
+
+< Content-Length: 1207
+
+< 
+
+{ [1207 bytes data]
+
+100   1244 100   1207 100     37 283.6k   8904         
+                     0
+100   1244 100   1207 100     37 275.9k   8661         
+                     0
+100   1244 100   1207 100     37 270.1k   8480         
+                     0
+* Connection #0 to host localhost:8080 left intact
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><title>GlassFish Server Open Source Edition  4.1  - Error report</title><style type="text/css"><!--H1 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:22px;} H2 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:16px;} H3 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:14px;} BODY {font-family:Tahoma,Arial,sans-serif;color:black;background-color:white;} B {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;} P {font-family:Tahoma,Arial,sans-serif;background:white;color:black;font-size:12px;}A {color : black;}HR {color : #525D76;}--></style> </head><body><h1>HTTP Status 415 - Unsupported Media Type</h1><hr/><p><b>type</b> Status report</p><p><b>message</b>Unsupported Media Type</p><p><b>description</b>The server refused this request because the request entity is in a format not supported by the requested resource for the requested method.</p><hr/><h3>GlassFish Server Open Source Edition  4.1 </h3></body></html>

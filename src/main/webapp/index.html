@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System</title>
+    <!-- Mẫu font chữ hiện đại Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Thư viện Boxicons cho các biểu tượng (Icon) đẹp -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Đồ họa Background phát sáng mờ -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <!-- KHU VỰC LOGIN -->
+    <section id="login-container" class="glass-panel active">
+        <div class="login-header">
+            <i class='bx bx-fingerprint'></i>
+            <h2>Hệ thống Nội bộ</h2>
+            <p>Vui lòng đăng nhập để tiếp tục</p>
+        </div>
+        
+        <div class="auth-tabs">
+            <button type="button" class="auth-tab active" onclick="toggleAuth('login')">Đăng nhập</button>
+            <button type="button" class="auth-tab" onclick="toggleAuth('register')">Đăng ký</button>
+        </div>
+
+        <!-- FORM ĐĂNG NHẬP -->
+        <form id="login-form">
+            <div class="input-group">
+                <i class='bx bx-user'></i>
+                <input type="text" id="username" placeholder="Tên đăng nhập" required>
+            </div>
+            <div class="input-group">
+                <i class='bx bx-lock-alt'></i>
+                <input type="password" id="password" placeholder="Mật khẩu " required>
+            </div>
+            <p id="login-error" class="error-text"></p>
+            <button type="submit" class="btn-primary w-100">Đăng Nhập <i class='bx bx-right-arrow-alt'></i></button>
+        </form>
+
+        <!-- FORM ĐĂNG KÝ -->
+        <form id="register-form" class="hidden">
+            <div class="input-group">
+                <i class='bx bx-user-plus'></i>
+                <input type="text" id="reg-username" placeholder="Tên đăng nhập mới" required>
+            </div>
+            <div class="input-group">
+                <i class='bx bx-lock-open-alt'></i>
+                <input type="password" id="reg-password" placeholder="Mật khẩu mong muốn" required>
+            </div>
+            <div class="input-group">
+                <i class='bx bx-shield-quarter'></i>
+                <input type="text" id="reg-role" placeholder="Phân quyền lệnh (vd: USER / ADMIN)" value="USER" required>
+            </div>
+            <p id="reg-error" class="error-text"></p>
+            <p id="reg-success" style="color: #4ade80; text-align:center; font-size: 0.85rem; margin-bottom: 10px; min-height: 20px;"></p>
+            <button type="submit" class="btn-primary w-100" style="background:#059669;">Tạo Tài Khoản Mới</button>
+        </form>
+    </section>
+
+    <!-- KHU VỰC DASHBOARD (KHÔNG GIAN LÀM VIỆC SAU KHI ĐĂNG NHẬP) -->
+    <section id="dashboard-container" class="glass-panel hidden" style="max-width: 900px;">
+        <div class="dash-header">
+            <div class="dash-title">
+                <h2><i class='bx bxs-dashboard'></i> Hệ thống Quản trị</h2>
+                <div class="badge" id="user-role-badge">Role</div>
+            </div>
+            
+            <!-- ADMIN Navigation -->
+            <div id="admin-nav" class="auth-tabs hidden" style="margin-top:15px; margin-bottom: 0;">
+                <button type="button" class="auth-tab active" onclick="switchTab('employees')">Nhân viên</button>
+                <button type="button" class="auth-tab" onclick="switchTab('approvals')">Duyệt tài khoản <span id="pending-badge" style="display:none; background:#ef4444; color:white; border-radius:50%; padding:2px 6px; font-size:11px; margin-left:5px;">0</span></button>
+            </div>
+
+            <div class="dash-actions" style="margin-top:15px">
+                <button class="btn-primary admin-only" onclick="openAddModal()"><i class='bx bx-plus'></i> Thêm mới</button>
+                <button class="btn-danger" id="logout-btn"><i class='bx bx-log-out-circle'></i> Thoát</button>
+            </div>
+        </div>
+
+        <!-- BẢNG DỮ LIỆU NHÂN VIÊN -->
+        <div id="tab-employees" class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Họ tền</th>
+                        <th>Email</th>
+                        <th>Phòng ban</th>
+                        <th>Chức vụ</th>
+                        <th>Lương cơ bản ($)</th>
+                        <th class="admin-only">Hành động</th>
+                    </tr>
+                </thead>
+                <tbody id="employee-table-body">
+                    <!-- Dữ liệu render bằng Javascript sẽ nằm ở đây -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- BẢNG THEO DÕI TÀI KHOẢN CHỜ DUYỆT (CHỈ ADMIN) -->
+        <div id="tab-approvals" class="table-wrapper hidden">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Tên Đăng Nhập</th>
+                        <th>Phân quyền xin cấp</th>
+                        <th>Trạng thái</th>
+                        <th>Quyết định</th>
+                    </tr>
+                </thead>
+                <tbody id="approval-table-body">
+                    <!-- Dữ liệu render bằng Javascript sẽ nằm ở đây -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- POPUP MODAL (THÊM / SỬA NHÂN VIÊN) -->
+    <div id="employee-modal" class="modal-overlay hidden">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3 id="modal-title">Thêm Nhân Viên</h3>
+                <button class="close-btn" onclick="closeModal()"><i class='bx bx-x'></i></button>
+            </div>
+            <form id="employee-form">
+                <!-- Mã ẩn dùng để nhận biết hành động sửa hay thêm -->
+                <input type="hidden" id="emp-id">
+                
+                <div class="input-group">
+                    <input type="text" id="emp-name" placeholder="Họ và Tên" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="emp-email" placeholder="Địa chỉ Email mới" required>
+                </div>
+                <div class="input-group half">
+                    <input type="text" id="emp-department" placeholder="Phòng ban">
+                    <input type="text" id="emp-position" placeholder="Chức vụ mong muốn">
+                </div>
+                <div class="input-group">
+                    <input type="number" step="0.01" id="emp-salary" placeholder="Mức lương ($)" required>
+                </div>
+                
+                <p id="form-error" class="error-text"></p>
+                <button type="submit" class="btn-primary w-100">Lưu thông tin</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script tương tác logic -->
+    <script src="js/app.js?v=1.1"></script>
+</body>
+</html>

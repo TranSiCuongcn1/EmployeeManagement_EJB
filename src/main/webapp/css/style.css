@@ -1,0 +1,313 @@
+/* ===== HỆ THỐNG BIẾN TOÀN CỤC ===== */
+:root {
+    --bg-dark: #0f172a;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --primary-color: #6366f1; /* Tím indigo hiện đại */
+    --primary-hover: #4f46e5;
+    --danger-color: #ef4444; /* Đỏ để cảnh báo xóa/lỗi */
+    --danger-hover: #dc2626;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --input-bg: rgba(15, 23, 42, 0.6);
+}
+
+/* ===== RESET & CĂN BẢN ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ===== ĐỒ HỌA GLOWING BLOBS NỀN ===== */
+.blob {
+    position: absolute;
+    filter: blur(100px);
+    z-index: -1;
+    border-radius: 50%;
+    animation: drift 15s infinite alternate ease-in-out;
+}
+.blob-1 {
+    top: -10%; left: 10%; width: 400px; height: 400px;
+    background: rgba(99, 102, 241, 0.4);
+}
+.blob-2 {
+    bottom: -10%; right: 10%; width: 350px; height: 350px;
+    background: rgba(236, 72, 153, 0.3);
+    animation-delay: -5s;
+}
+
+@keyframes drift {
+    100% { transform: translateY(50px) translateX(50px) scale(1.1); }
+}
+
+/* ===== TIỆN ÍCH CHUNG (GLASSMORPHISM) ===== */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.error-text {
+    color: #fca5a5;
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+    text-align: center;
+    min-height: 20px;
+}
+
+/* ===== NÚT BẤM (BUTTONS) ===== */
+button {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+}
+.btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+}
+
+.btn-danger {
+    background: transparent;
+    color: var(--danger-color);
+    border: 1px solid var(--danger-color);
+}
+.btn-danger:hover {
+    background: var(--danger-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-small {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    border-radius: 6px;
+}
+
+.w-100 { width: 100%; }
+
+/* ===== SECTION: ĐĂNG NHẬP (LOGIN) ===== */
+#login-container {
+    width: 400px;
+    padding: 40px;
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+.login-header i {
+    font-size: 3.5rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    text-shadow: 0 0 20px rgba(99, 102, 241, 0.6);
+}
+.login-header h2 { font-size: 1.8rem; margin-bottom: 5px; }
+.login-header p { color: var(--text-muted); font-size: 0.9rem; }
+
+/* Các tab chuyển form (Login / Register) */
+.auth-tabs {
+    display: flex;
+    margin-bottom: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    padding: 5px;
+}
+.auth-tab {
+    flex: 1;
+    background: transparent;
+    color: var(--text-muted);
+    box-shadow: none;
+    font-size: 0.9rem;
+    padding: 10px;
+}
+.auth-tab.active {
+    background: var(--glass-bg);
+    color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Inputs */
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+.input-group i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 1.2rem;
+}
+.input-group input {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 14px 15px 14px 45px;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+.input-group input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+/* Form Nhập nửa (Half) dùng trên bảng */
+.input-group.half {
+    display: flex; gap: 15px;
+}
+.input-group.half input {
+    padding-left: 15px;
+}
+
+/* ===== SECTION: QUẢN LÝ NHÂN SỰ (DASHBOARD) ===== */
+#dashboard-container {
+    width: 1000px;
+    max-width: 95%;
+    padding: 30px;
+    margin: 40px 0;
+    animation: zoomIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.dash-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.dash-title h2 {
+    display: flex; align-items: center; gap: 10px;
+}
+.dash-title .badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    background: rgba(34, 197, 94, 0.2);
+    color: #4ade80;
+    padding: 3px 8px;
+    border-radius: 20px;
+    margin-top: 5px;
+    font-weight: 600;
+}
+
+.dash-actions {
+    display: flex; gap: 15px;
+}
+
+/* ===== STYLE CHO BẢNG DỮ LIỆU (TABLE) ===== */
+.table-wrapper {
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+th {
+    color: var(--text-muted);
+    font-weight: 500;
+    padding: 15px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+td {
+    padding: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(255,255,255,0);
+    transition: background 0.2s;
+}
+tr:hover td {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.action-btns {
+    display: flex; gap: 10px;
+}
+.action-btns button {
+    padding: 6px; border-radius: 6px;
+}
+.btn-edit { background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid transparent;}
+.btn-edit:hover { background: rgba(59, 130, 246, 1); color: white; transform: scale(1.1); }
+.btn-del { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid transparent;}
+.btn-del:hover { background: rgba(239, 68, 68, 1); color: white; transform: scale(1.1); }
+
+/* ===== HIỆU ỨNG TẢI TRANG (ANIMATIONS) ===== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* ===== MODAL (POPUP) THÊM, SỬA ===== */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 100;
+    animation: fadeIn 0.3s;
+}
+.modal-content {
+    width: 450px;
+    padding: 30px;
+    position: relative;
+}
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+.close-btn {
+    background: transparent;
+    color: white;
+    font-size: 1.5rem;
+    padding: 0;
+}
+.close-btn:hover { color: var(--danger-color); transform: rotate(90deg); }
