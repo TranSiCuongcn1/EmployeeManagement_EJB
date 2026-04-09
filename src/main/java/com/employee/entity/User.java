@@ -24,7 +24,6 @@ public class User implements Serializable {
 
     private String role; // Ví dụ: ADMIN, USER
 
-    private String status = "PENDING"; // PENDING, APPROVED, REJECTED
 
     public User() {}
 
@@ -32,7 +31,6 @@ public class User implements Serializable {
         this.username = username;
         this.password = password;
         this.role = role;
-        this.status = "PENDING";
     }
 
     // Getters and Setters
@@ -44,6 +42,4 @@ public class User implements Serializable {
     public void setPassword(String password) { this.password = password; }
     public String getRole() { return role; }
     public void setRole(String role) { this.role = role; }
-    public String getStatus() { return status; }
-    public void setStatus(String status) { this.status = status; }
 }

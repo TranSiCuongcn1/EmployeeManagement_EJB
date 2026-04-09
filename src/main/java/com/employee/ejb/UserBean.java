@@ -45,19 +45,5 @@ public class UserBean {
         }
     }
 
-    public List<User> findPendingUsers() {
-        return em.createQuery("SELECT u FROM User u WHERE u.status = 'PENDING'", User.class).getResultList();
-    }
 
-    public User findById(Long id) {
-        return em.find(User.class, id);
-    }
-
-    public void updateStatus(Long id, String status) {
-        User user = findById(id);
-        if (user != null) {
-            user.setStatus(status);
-            em.merge(user);
-        }
-    }
 }
