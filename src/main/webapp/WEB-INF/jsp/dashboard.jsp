@@ -181,7 +181,16 @@
                             </c:when>
                             <c:otherwise>
                                 <c:forEach var="req" items="${leaveRequests}">
-                                    <tr class="inbox-row ${req.status == 'PENDING' ? 'unread' : ''}">
+                                    <tr class="inbox-row ${req.status == 'PENDING' ? 'unread' : ''}" style="cursor: pointer;" onclick="viewLeaveDetail(this)">
+                                        <td style="display:none;" class="leave-data" 
+                                            data-id="${req.id}" 
+                                            data-username="${fn:escapeXml(req.username)}" 
+                                            data-status="${req.status}" 
+                                            data-note="${fn:escapeXml(req.leaveNote)}" 
+                                            data-start="${req.startDate}" 
+                                            data-end="${req.endDate}" 
+                                            data-created="${fn:substring(req.createdAt, 0, 16)}">
+                                        </td>
                                         <td class="inbox-sender" style="width: 15%; white-space: nowrap;">
                                             <i class='bx bxs-user-circle' style="color:var(--primary-color);"></i> <b>${fn:escapeXml(req.username)}</b>
                                         </td>
@@ -194,7 +203,7 @@
                                             <c:out value="${fn:substring(req.createdAt, 0, 16)}"/>
                                         </td>
                                         <c:if test="${role == 'ADMIN'}">
-                                            <td class="inbox-actions" style="width: 20%; text-align: right;">
+                                            <td class="inbox-actions" style="width: 20%; text-align: right;" onclick="event.stopPropagation();">
                                                 <c:if test="${req.status == 'PENDING'}">
                                                     <a href="${pageContext.request.contextPath}/leave/approve?id=${req.id}" class="btn-small" style="background:rgba(5, 150, 105, 0.2); color:#4ade80; border: 1px solid #059669; text-decoration:none; padding:4px 8px; margin-right:5px;"><i class='bx bx-check'></i> Duyệt</a>
                                                     <a href="${pageContext.request.contextPath}/leave/reject?id=${req.id}" class="btn-small" style="background:rgba(239, 68, 68, 0.2); color:#fca5a5; border: 1px solid #ef4444; text-decoration:none; padding:4px 8px;"><i class='bx bx-x'></i> Cấm</a>
@@ -229,6 +238,30 @@
                 
                 <button type="submit" class="btn-primary w-100"><i class='bx bx-send'></i> Gửi Đơn Xin Nghỉ</button>
             </form>
+        </div>
+    </div>
+
+    <!-- POPUP MODAL (CHI TIẾT ĐƠN XIN NGHỈ PHÉP) -->
+    <div id="leave-detail-modal" class="modal-overlay hidden">
+        <div class="modal-content glass-panel" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3>Chi Tiết Đơn Nghỉ <span id="detail-id" style="font-size: 0.9rem; color: var(--text-muted); font-weight: normal;"></span></h3>
+                <button class="close-btn" onclick="closeLeaveDetailModal()"><i class='bx bx-x'></i></button>
+            </div>
+            <div class="leave-detail-body" style="padding: 10px 0; display: flex; flex-direction: column; gap: 15px;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="font-size: 1.1rem;"><i class='bx bxs-user-circle' style="color:var(--primary-color);"></i> <b>Người gửi:</b> <span id="detail-username"></span></div>
+                    <div><span id="detail-status" class="badge"></span></div>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px;">
+                    <p style="margin: 0; color: var(--text-muted); font-size: 0.85rem; margin-bottom: 5px;">Lý do / Ghi chú:</p>
+                    <p id="detail-note" style="margin: 0; white-space: pre-wrap; font-size: 1rem; line-height: 1.5;"></p>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <div><i class='bx bx-calendar'></i> <b>Thời gian nghỉ:</b> <span id="detail-start"></span> <i class='bx bx-right-arrow-alt'></i> <span id="detail-end"></span></div>
+                    <div style="color: var(--text-muted); font-size: 0.85rem;"><i class='bx bx-time-five'></i> <b>Ngày nộp:</b> <span id="detail-created"></span></div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -298,6 +331,9 @@
             
             var leaveModal = document.getElementById('leave-modal');
             if (leaveModal && e.target === leaveModal) closeLeaveModal();
+            
+            var leaveDetailModal = document.getElementById('leave-detail-modal');
+            if (leaveDetailModal && e.target === leaveDetailModal) closeLeaveDetailModal();
         });
         
         function openLeaveModal() {
@@ -307,6 +343,34 @@
 
         function closeLeaveModal() {
             document.getElementById('leave-modal').classList.add('hidden');
+        }
+
+        function viewLeaveDetail(rowElement) {
+            var dataEl = rowElement.querySelector('.leave-data');
+            if(!dataEl) return;
+            
+            var id = dataEl.getAttribute('data-id');
+            var username = dataEl.getAttribute('data-username');
+            var status = dataEl.getAttribute('data-status');
+            var note = dataEl.getAttribute('data-note');
+            var start = dataEl.getAttribute('data-start');
+            var end = dataEl.getAttribute('data-end');
+            var created = dataEl.getAttribute('data-created');
+
+            document.getElementById('detail-id').textContent = '#' + id;
+            document.getElementById('detail-username').textContent = username;
+            document.getElementById('detail-status').textContent = status;
+            document.getElementById('detail-status').className = 'badge status-' + status.toLowerCase();
+            document.getElementById('detail-note').textContent = note;
+            document.getElementById('detail-start').textContent = start;
+            document.getElementById('detail-end').textContent = end;
+            document.getElementById('detail-created').textContent = created;
+
+            document.getElementById('leave-detail-modal').classList.remove('hidden');
+        }
+
+        function closeLeaveDetailModal() {
+            document.getElementById('leave-detail-modal').classList.add('hidden');
         }
     </script>
 </body>
